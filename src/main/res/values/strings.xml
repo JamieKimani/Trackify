@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Subscriptions Tracker</string>
+    <string name="home">Home</string>
+    <string name="subscriptions">Subscriptions</string>
+    <string name="profile">Profile</string>
+    <string name="dashboard">Dashboard</string>
+</resources>
