@@ -1,0 +1,39 @@
+name: Build Android APK
+
+# Triggers the build on every push to the main branch, or allows manual triggers
+on:
+  push:
+    branches: [ "main" ] # Change to "master" if your default branch is master
+  workflow_dispatch:      # Allows you to click a button and run it manually
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Checkout the repository code
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 2. Set up Java Environment (Java 17 is standard for modern Android projects)
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+
+    # 3. Make Gradle executable (required for Linux runners)
+    - name: Grant Execute Permission for Gradlew
+      run: chmod +x ./gradlew
+
+    # 4. Run the Gradle build command to compile the debug APK
+    - name: Build Debug APK
+      run: ./gradlew assembleDebug
+
+    # 5. Upload the generated APK so you can download it from GitHub
+    - name: Upload APK Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: my-app-debug-apk
+        path: app/build/outputs/apk/debug/app-debug.apk
